@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Weather App - Premium Weather Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <div class="container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h1>🌦️ Weather</h1>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button id="tempToggle" class="temp-toggle" title="Toggle C/F">°C</button>
+            <button id="themeToggle" class="theme-toggle" title="Toggle theme" aria-pressed="false">🌙</button>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <input
+            type="text"
+            id="cityInput"
+            placeholder="Search city..."
+            autocomplete="off"
+          />
+          <button id="searchBtn" class="btn-primary">Search</button>
+        </div>
+
+        <!-- Location choices -->
+        <select id="placeSelect" class="hidden" aria-label="Choose location"></select>
+
+        <!-- Status + Error -->
+        <p id="status" class="status" aria-live="polite"></p>
+        <div id="errorBox" class="error-box hidden" role="alert"></div>
+
+        <!-- Favorites -->
+        <div id="favoritesBox" class="favorites hidden">
+          <div class="favorites-title">Saved Locations</div>
+          <div id="favoritesList" class="favorites-list"></div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Current Weather -->
+        <div id="weatherResult" class="weather-card hidden">
+          <div class="weather-header">
+            <div>
+              <h2 id="cityName" class="city-name"></h2>
+              <p id="country" class="country"></p>
+              <p id="description" class="description"></p>
+            </div>
+            <button id="favBtn" class="fav-btn" title="Save location">☆</button>
+          </div>
+
+          <div class="temp-section">
+            <span id="temp" class="temp-large"></span>
+            <span class="temp-unit" id="tempUnit">°C</span>
+          </div>
+
+          <div class="weather-grid">
+            <div class="weather-item">
+              <span class="label">Feels Like</span>
+              <span id="feelsLike" class="value"></span>
+            </div>
+            <div class="weather-item">
+              <span class="label">Humidity</span>
+              <span id="humidity" class="value"></span>%
+            </div>
+            <div class="weather-item">
+              <span class="label">Wind Speed</span>
+              <span id="wind" class="value"></span> m/s
+            </div>
+            <div class="weather-item">
+              <span class="label">Pressure</span>
+              <span id="pressure" class="value"></span> mb
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Day Forecast -->
+        <div id="forecastBox" class="forecast-card hidden">
+          <h3 class="forecast-title">5-Day Forecast</h3>
+          <div id="forecastGrid" class="forecast-grid"></div>
+        </div>
+      </main>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

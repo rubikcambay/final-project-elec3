@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dattebayo Characters - Naruto API Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="top">
+    <h1>⚡ Dattebayo Characters</h1>
+    <input id="search" type="text" placeholder="Search character (Naruto, Sasuke, Sakura...)" />
+    <button id="btnSearch">Search</button>
+    <button id="btnReset" class="btn-secondary">Reset</button>
+    <button id="btnClearFavorites" class="btn-danger">Clear Favorites</button>
+  </header>
+
+  <main id="grid" class="grid"></main>
+
+  <!-- Modal for JSON View -->
+  <div id="modal" class="modal hidden">
+    <div class="backdrop" data-close></div>
+    <div class="modal-card">
+      <button class="close" data-close>✕</button>
+      <pre id="modalJson"></pre>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
